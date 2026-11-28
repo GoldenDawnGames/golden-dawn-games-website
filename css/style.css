@@ -507,3 +507,36 @@ body.mobile-menu-open { overflow: hidden; }
 @media (max-width: 760px) {
   .mobile-menu-toggle { display: flex; }
 }
+
+/* Homepage final mobile typography and safe-area alignment. */
+@media (max-width: 760px) {
+  .site-header,
+  .site-footer,
+  .latest-press,
+  .footer-right,
+  .legal-links {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .press-link,
+  .press-headline,
+  .press-date,
+  .eyebrow,
+  .legal-links a {
+    overflow-wrap: anywhere;
+  }
+  .press-headline {
+    font-size: clamp(16px, 5vw, 19px);
+    line-height: 1.25;
+  }
+  .footer-right {
+    align-items: flex-start;
+  }
+  .legal-links {
+    flex-wrap: wrap;
+    line-height: 1.7;
+  }
+  .socials .eyebrow {
+    line-height: 1.6;
+  }
+}
