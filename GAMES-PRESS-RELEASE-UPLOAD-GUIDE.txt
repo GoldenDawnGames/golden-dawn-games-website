@@ -1,0 +1,29 @@
+GOLDEN DAWN GAMES — GAMES & PRESS RELEASE UPDATE
+
+This update replaces the Games and Press Release pages and adds the supplied artwork.
+
+UPLOAD / REPLACE IN THE ROOT OF THE EXISTING GITHUB REPOSITORY:
+- games.html
+- press-release.html
+- css/inner-pages.css
+- assets/images/golden-dawn-games-logo-dark.png
+- assets/images/game-banners/claires-dream-banner.png
+- assets/images/game-banners/pixo-rush-banner.png
+- assets/images/game-banners/block-rush-banner.png
+- assets/images/game-banners/hitpong-banner.png
+- assets/images/game-banners/cube-frenzy-banner.png
+
+GAMES PAGE:
+- PC / Console: Claire's Dream visual selection banner, linking to its development information.
+- Mobile: Pixo Rush, Block Rush, HitPong and Cube Frenzy cards using the supplied artwork and Google Play links.
+
+PRESS RELEASE PAGE:
+- Removed the standalone Games/mobile portfolio section.
+- Added three interactive tabs: PC / Console, Mobile and GD Updates.
+- PC / Console includes Claire's Dream information, game style, November 2026 start and prototype progress to date.
+- Mobile includes the four game descriptions, supplied release dates, features and store links.
+- GD Updates includes studio website, studio direction, Claire's Dream prototype progress and mobile portfolio updates.
+- Changed the Press Release page header to white and added a dark-ink version of the studio wordmark for contrast.
+
+Do not replace index.html, css/style.css, js/main.js, CNAME, app-ads.txt, or existing company/recruit/support pages.
+The homepage and its smoke effect remain unchanged.

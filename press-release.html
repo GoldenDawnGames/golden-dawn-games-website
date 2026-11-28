@@ -8,10 +8,10 @@
   <title>Press Release | Golden Dawn Games</title>
   <link rel="stylesheet" href="css/inner-pages.css">
 </head>
-<body>
+<body class="press-release-page">
   <header class="site-header-inner">
     <a class="inner-brand" href="index.html" aria-label="Golden Dawn Games home">
-      <img src="assets/images/golden-dawn-games-logo.png" alt="Golden Dawn Games">
+      <img src="assets/images/golden-dawn-games-logo-dark.png" alt="Golden Dawn Games">
     </a>
     <nav class="inner-nav" aria-label="Main navigation">
         <a href="company.html">About</a>
@@ -21,71 +21,186 @@
         <a href="support.html">Support</a>
     </nav>
   </header>
-  <main class="page-main">
-    <p class="page-kicker">Newsroom</p>
-    <h1 class="page-title">Press Release</h1>
-    <p class="page-lead">Studio announcements, production updates and news from the Golden Dawn Games portfolio.</p>
+  <main class="page-main press-main">
+    <p class="page-kicker">Golden Dawn Games · Newsroom</p>
+    <h1 class="page-title">Press Release &amp; Updates</h1>
+    <p class="page-lead">Development milestones, game information and studio announcements.</p>
     <div class="gold-rule"></div>
-    <section class="content-panel">
-      <p class="eyebrow-inner">PC Games</p>
-      <div class="release-list">
-        <article class="release-item">
-          <div class="release-label">In Production</div>
-          <div class="release-copy">
-            <h3>Claire’s Dream</h3>
-            <p>Claire’s Dream is currently in production. This 3D anime-inspired action RPG draws on Soulsborne influences, with a focus on atmosphere, exploration and a world shaped by mystery. Development updates and future announcements will be shared here.</p>
-          </div>
-        </article>
-        <article class="release-item">
-          <div class="release-label">Studio News</div>
-          <div class="release-copy">
-            <h3>A New Golden Dawn Games Website</h3>
-            <p>Welcome to the updated Golden Dawn Games website — a central place for studio information, game announcements, press releases, recruitment news and support.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-    <section class="content-panel">
-      <p class="eyebrow-inner">Mobile Games</p>
-      <h2>Our Mobile Portfolio</h2>
-      <p>Our mobile titles are presented as a separate portfolio alongside the studio’s PC and console development focus.</p>
-      <div class="mobile-games-list" style="margin-top:22px">
-        <a class="mobile-game-card" href="https://play.google.com/store/apps/details?id=com.goldendawngames.unorush&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" aria-label="Get Pixo Rush on Google Play">
-          <img class="mobile-game-icon" src="assets/images/mobile-games/pixo-rush.png" alt="Pixo Rush app icon" loading="lazy">
-          <span class="mobile-game-info">
-            <strong>Pixo Rush</strong>
-            <span>Match-3 Puzzle</span>
-          </span>
-          <span class="mobile-game-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="mobile-game-card" href="https://play.google.com/store/apps/details?id=com.goldendawngames.blockrush&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" aria-label="Get Block Rush on Google Play">
-          <img class="mobile-game-icon" src="assets/images/mobile-games/block-rush.png" alt="Block Rush app icon" loading="lazy">
-          <span class="mobile-game-info">
-            <strong>Block Rush</strong>
-            <span>Block Puzzle</span>
-          </span>
-          <span class="mobile-game-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="mobile-game-card" href="https://play.google.com/store/apps/details?id=com.ashwinsridharan.hitpong&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" aria-label="Get HitPong on Google Play">
-          <img class="mobile-game-icon" src="assets/images/mobile-games/hitpong.png" alt="HitPong app icon" loading="lazy">
-          <span class="mobile-game-info">
-            <strong>HitPong</strong>
-            <span>Pong / Brick Breaker</span>
-          </span>
-          <span class="mobile-game-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="mobile-game-card" href="https://play.google.com/store/apps/details?id=com.goldendawngames.cubefrenzy&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" aria-label="Get Cube Frenzy on Google Play">
-          <img class="mobile-game-icon" src="assets/images/mobile-games/cube-frenzy.png" alt="Cube Frenzy app icon" loading="lazy">
-          <span class="mobile-game-info">
-            <strong>Cube Frenzy</strong>
-            <span>Grid Puzzle</span>
-          </span>
-          <span class="mobile-game-arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
+
+    <div class="press-tabs" role="tablist" aria-label="Press release categories">
+      <button class="press-tab is-active" id="tab-pc" type="button" role="tab" aria-selected="true" aria-controls="panel-pc" data-tab="pc">PC / Console</button>
+      <button class="press-tab" id="tab-mobile" type="button" role="tab" aria-selected="false" aria-controls="panel-mobile" data-tab="mobile" tabindex="-1">Mobile</button>
+      <button class="press-tab" id="tab-updates" type="button" role="tab" aria-selected="false" aria-controls="panel-updates" data-tab="updates" tabindex="-1">GD Updates</button>
+    </div>
+
+    <section class="press-tab-panel is-active" id="panel-pc" role="tabpanel" aria-labelledby="tab-pc">
+      <article class="press-feature">
+        <img src="assets/images/game-banners/claires-dream-banner.png" alt="Claire's Dream — Claire in a moonlit forest beside a campfire" class="press-feature-image">
+        <div class="press-feature-copy">
+          <p class="eyebrow-inner">PC / Console · In Production</p>
+          <h2>Claire’s Dream</h2>
+          <p class="press-intro">A 3D anime-inspired dark fantasy action RPG shaped by mystery, exploration and challenging combat.</p>
+          <div class="press-meta"><span>Development started</span><strong>November 2026</strong></div>
+        </div>
+      </article>
+
+      <section class="content-panel press-detail-panel">
+        <p class="eyebrow-inner">Game Information</p>
+        <h2>A journey through a mysterious world.</h2>
+        <p>Claire’s Dream is an original PC game in development at Golden Dawn Games. The project is being built around atmospheric environments, exploration, combat and a world that gradually reveals its mysteries.</p>
+        <div class="press-facts-grid">
+          <div class="press-fact"><span>Genre</span><strong>Action RPG</strong></div>
+          <div class="press-fact"><span>Visual direction</span><strong>3D Anime-Inspired</strong></div>
+          <div class="press-fact"><span>Influence</span><strong>Soulsborne-style challenge</strong></div>
+          <div class="press-fact"><span>Platform focus</span><strong>PC / Console</strong></div>
+        </div>
+      </section>
+
+      <section class="content-panel press-detail-panel">
+        <p class="eyebrow-inner">Game Style</p>
+        <h2>Atmosphere, discovery and deliberate action.</h2>
+        <p>The intended experience combines dark fantasy environments, environmental storytelling, exploration, responsive third-person movement and challenging encounters. The visual direction uses a stylised 3D anime approach with cinematic lighting and detailed atmospheric scenes.</p>
+      </section>
+
+      <section class="content-panel press-detail-panel">
+        <p class="eyebrow-inner">Development Progress</p>
+        <h2>Where development stands now.</h2>
+        <p>The current work is focused on establishing the playable foundation and the first environment prototype.</p>
+        <ul class="progress-list">
+          <li><strong>Playable character foundation:</strong> movement, camera control, jumping and dash implemented in the prototype.</li>
+          <li><strong>Interaction:</strong> contextual interaction using the E key is working.</li>
+          <li><strong>Yomi Forest prototype:</strong> greybox forest environment and night-sky setup established.</li>
+          <li><strong>Atmosphere:</strong> fireflies, campfire effects and a shrine / bonfire-style checkpoint interaction prototyped.</li>
+          <li><strong>Current focus:</strong> environment refinement, terrain and asset improvements, lighting, effects and ambient audio.</li>
+        </ul>
+        <p class="development-note">Claire’s Dream is in active early production. The details above describe prototype progress, not a completed game or confirmed release schedule.</p>
+      </section>
     </section>
 
+    <section class="press-tab-panel" id="panel-mobile" role="tabpanel" aria-labelledby="tab-mobile" hidden>
+      <p class="eyebrow-inner">Mobile Portfolio</p>
+      <h2 class="tab-section-title">Our Mobile Games</h2>
+      <p class="tab-section-lead">A separate portfolio of mobile games created and published by Golden Dawn Games.</p>
+
+      <article class="mobile-press-card">
+        <img src="assets/images/game-banners/pixo-rush-banner.png" alt="Pixo Rush gameplay and app artwork" class="mobile-press-image">
+        <div class="mobile-press-copy">
+          <p class="eyebrow-inner">Released · 1 January 2026</p>
+          <h2>Pixo Rush</h2>
+          <p>A Match-3 puzzle game built around matching colourful stones, creating combinations and clearing changing boards.</p>
+          <h3>Game features</h3>
+          <ul>
+            <li>Match-3 stone gameplay and special combinations.</li>
+            <li>Progressive levels and changing board challenges.</li>
+            <li>Six boosters: Hammer, Shuffle, Color Bug, Energy Pops, Reverse and Bomb.</li>
+            <li>Streak Match limited-time event.</li>
+            <li>Daily login rewards and reward progression.</li>
+          </ul>
+          <a class="store-link" href="https://play.google.com/store/apps/details?id=com.goldendawngames.unorush&amp;pcampaignid=web_share" target="_blank" rel="noopener noreferrer">View on Google Play <span>↗</span></a>
+        </div>
+      </article>
+
+      <article class="mobile-press-card">
+        <img src="assets/images/game-banners/block-rush-banner.png" alt="Block Rush puzzle game screen" class="mobile-press-image mobile-portrait">
+        <div class="mobile-press-copy">
+          <p class="eyebrow-inner">Released · 14 August 2026</p>
+          <h2>Block Rush</h2>
+          <p>A block puzzle game where players place and arrange blocks to complete the board and clear levels.</p>
+          <h3>Game features</h3>
+          <ul>
+            <li>Block placement and board-clearing puzzle gameplay.</li>
+            <li>Obstacles that add challenge to levels.</li>
+            <li>Boosters to help players progress through difficult boards.</li>
+          </ul>
+          <a class="store-link" href="https://play.google.com/store/apps/details?id=com.goldendawngames.blockrush&amp;pcampaignid=web_share" target="_blank" rel="noopener noreferrer">View on Google Play <span>↗</span></a>
+        </div>
+      </article>
+
+      <article class="mobile-press-card">
+        <img src="assets/images/game-banners/hitpong-banner.png" alt="HitPong mobile game screen" class="mobile-press-image mobile-portrait">
+        <div class="mobile-press-copy">
+          <p class="eyebrow-inner">Released · 5 September 2025</p>
+          <h2>HitPong</h2>
+          <p>A fast-paced arcade puzzle experience where players hit targets, clear the level and overcome obstacles.</p>
+          <h3>Game features</h3>
+          <ul>
+            <li>Hit targets and clear level objectives.</li>
+            <li>Obstacles that change the challenge.</li>
+            <li>Multiplayer mode.</li>
+          </ul>
+          <a class="store-link" href="https://play.google.com/store/apps/details?id=com.ashwinsridharan.hitpong&amp;pcampaignid=web_share" target="_blank" rel="noopener noreferrer">View on Google Play <span>↗</span></a>
+        </div>
+      </article>
+
+      <article class="mobile-press-card">
+        <img src="assets/images/game-banners/cube-frenzy-banner.png" alt="Cube Frenzy mobile game screen" class="mobile-press-image mobile-portrait">
+        <div class="mobile-press-copy">
+          <p class="eyebrow-inner">Mobile Game</p>
+          <h2>Cube Frenzy</h2>
+          <p>Clear each level by shooting cubes of the same colour and working through the puzzle.</p>
+          <a class="store-link" href="https://play.google.com/store/apps/details?id=com.goldendawngames.cubefrenzy&amp;pcampaignid=web_share" target="_blank" rel="noopener noreferrer">View on Google Play <span>↗</span></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="press-tab-panel" id="panel-updates" role="tabpanel" aria-labelledby="tab-updates" hidden>
+      <p class="eyebrow-inner">Studio Journal</p>
+      <h2 class="tab-section-title">Golden Dawn Updates</h2>
+      <p class="tab-section-lead">A record of the studio’s current direction and work completed so far.</p>
+      <div class="gd-update-list">
+        <article class="gd-update-item">
+          <span class="gd-update-index">01</span>
+          <div><p class="eyebrow-inner">Studio Website</p><h3>New Golden Dawn Games Website</h3><p>A refreshed studio website has been created with dedicated sections for the company, games, press releases, recruitment and support.</p></div>
+        </article>
+        <article class="gd-update-item">
+          <span class="gd-update-index">02</span>
+          <div><p class="eyebrow-inner">Studio Direction</p><h3>Focused on Original PC / Console Games</h3><p>Golden Dawn Games is building its original PC and console game development direction, with Claire’s Dream as the current project in production. Mobile titles remain presented as a separate portfolio.</p></div>
+        </article>
+        <article class="gd-update-item">
+          <span class="gd-update-index">03</span>
+          <div><p class="eyebrow-inner">Development</p><h3>Claire’s Dream Prototype Progress</h3><p>The early playable foundation and Yomi Forest environment prototype have been established. Work is continuing on environment quality, lighting, effects and atmosphere.</p></div>
+        </article>
+        <article class="gd-update-item">
+          <span class="gd-update-index">04</span>
+          <div><p class="eyebrow-inner">Mobile Portfolio</p><h3>Four Mobile Titles</h3><p>Pixo Rush, Block Rush, HitPong and Cube Frenzy are presented in a dedicated mobile portfolio, separate from the studio’s PC / console focus.</p></div>
+        </article>
+      </div>
+    </section>
   </main>
+  <script>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('.press-tab'));
+      const panels = Array.from(document.querySelectorAll('.press-tab-panel'));
+      function activateTab(tab) {
+        const target = tab.dataset.tab;
+        tabs.forEach((item) => {
+          const active = item === tab;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-selected', String(active));
+          item.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach((panel) => {
+          const active = panel.id === `panel-${target}`;
+          panel.classList.toggle('is-active', active);
+          panel.hidden = !active;
+        });
+      }
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', (event) => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          let next = index;
+          if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+          if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = tabs.length - 1;
+          tabs[next].focus();
+          activateTab(tabs[next]);
+        });
+      });
+    })();
+  </script>
   <footer class="page-footer">
     <div class="footer-socials"><a href="https://www.instagram.com/golden_dawn_games/" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://www.linkedin.com/in/golden-dawn-games-32a3202b9/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="https://www.youtube.com/@GoldenDawnGames14" target="_blank" rel="noopener noreferrer">YouTube</a> <a href="https://x.com/GoldenDawnGames" target="_blank" rel="noopener noreferrer">X</a></div>
     <div class="footer-legal">
