@@ -1,0 +1,20 @@
+GOLDEN DAWN GAMES — LOGO FLIGHT + GOLD-EDGED X DOOR INTRO
+
+Intro sequence:
+1. The four door panels are solid black and meet at the centre, forming an X-shaped split.
+2. The original Golden Dawn Games logo appears at the left-centre of the screen.
+3. The logo flies diagonally/upward into the existing top-left header logo position.
+4. At the same time, the four black doors slide outward from the centre.
+5. Fine glowing yellow-gold lines trace the X-shaped meeting edges while the doors open.
+6. The Claire's Dream homepage is revealed at full brightness behind the doors.
+
+The katana slash and all katana-specific effects have been removed.
+The original logo image asset is reused without editing.
+The gate wrapper is transparent; only the four door panels are black, so the page is revealed as they move away.
+
+Replace these files in the GitHub repository:
+- index.html
+- css/style.css
+- js/main.js
+
+Keep the existing assets and folder structure unchanged.

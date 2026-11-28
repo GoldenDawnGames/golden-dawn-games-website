@@ -150,129 +150,152 @@ a { color: inherit; text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
-/* KATANA INTRO — twin diagonal cuts align with the X-shaped gate split. */
+/* GOLDEN DAWN INTRO — logo flight + X-shaped black doors with gold edges. */
 .gate-intro {
   position: fixed;
   inset: 0;
   z-index: 9999;
   overflow: hidden;
   pointer-events: none;
-  background: transparent !important;
+  background: transparent;
   isolation: isolate;
 }
 .gate-panel {
   position: absolute;
   inset: 0;
   display: block;
-  background: #000 !important;
-  opacity: 1 !important;
-  filter: none !important;
+  z-index: 1;
+  background: #000;
+  opacity: 1;
+  filter: none;
   will-change: transform;
 }
 
-/* Four opaque black triangular leaves meet at the centre; their seams form an X. */
+/* Four solid-black triangular doors form the X split. */
 .gate-panel--top {
   clip-path: polygon(0 0, 100% 0, 50% 50%);
-  animation: katana-gate-top 1.35s cubic-bezier(.78, 0, .18, 1) .86s forwards;
+  animation: gd-door-top 1.45s cubic-bezier(.76, 0, .2, 1) .65s forwards;
 }
 .gate-panel--right {
   clip-path: polygon(100% 0, 100% 100%, 50% 50%);
-  animation: katana-gate-right 1.35s cubic-bezier(.78, 0, .18, 1) .86s forwards;
+  animation: gd-door-right 1.45s cubic-bezier(.76, 0, .2, 1) .65s forwards;
 }
 .gate-panel--bottom {
   clip-path: polygon(0 100%, 100% 100%, 50% 50%);
-  animation: katana-gate-bottom 1.35s cubic-bezier(.78, 0, .18, 1) .86s forwards;
+  animation: gd-door-bottom 1.45s cubic-bezier(.76, 0, .2, 1) .65s forwards;
 }
 .gate-panel--left {
   clip-path: polygon(0 0, 0 100%, 50% 50%);
-  animation: katana-gate-left 1.35s cubic-bezier(.78, 0, .18, 1) .86s forwards;
+  animation: gd-door-left 1.45s cubic-bezier(.76, 0, .2, 1) .65s forwards;
 }
 
-/* The slash container is centred; its two blades form a precise X. */
-.katana-slash {
-  position: absolute;
-  z-index: 5;
-  inset: 0;
-  pointer-events: none;
-}
-.katana-slash::before,
-.katana-slash::after {
+/* Fine luminous gold trim follows the X-shaped meeting edges. */
+.gate-intro::before,
+.gate-intro::after {
   content: "";
   position: absolute;
+  z-index: 4;
   left: 50%;
   top: 50%;
-  width: 175vmax;
-  height: 5px;
-  opacity: 0;
-  transform-origin: 50% 50%;
+  width: 150vmax;
+  height: 2px;
+  pointer-events: none;
+  transform-origin: center;
   background: linear-gradient(90deg,
     transparent 0%,
-    rgba(255, 190, 75, .12) 12%,
-    #ffe7a6 42%,
-    #fffdf2 50%,
-    #ffd36e 58%,
-    rgba(255, 170, 50, .18) 88%,
+    rgba(181, 126, 42, .55) 12%,
+    #e4b95f 35%,
+    #fff0b4 50%,
+    #e4b95f 65%,
+    rgba(181, 126, 42, .55) 88%,
     transparent 100%);
-  box-shadow:
-    0 0 5px 2px rgba(255, 213, 132, .95),
-    0 0 18px 7px rgba(255, 174, 52, .7),
-    0 0 42px 15px rgba(255, 125, 28, .28);
+  box-shadow: 0 0 5px rgba(230, 184, 91, .85), 0 0 14px rgba(194, 139, 50, .4);
+  animation: gd-gold-edge-fade .55s ease-in 1.5s forwards;
 }
-.katana-slash::before {
-  transform: translate(-50%, -50%) rotate(-45deg) scaleX(0);
-  animation: katana-x-slash-a .62s cubic-bezier(.18, .72, .2, 1) .08s forwards;
-}
-.katana-slash::after {
-  transform: translate(-50%, -50%) rotate(45deg) scaleX(0);
-  animation: katana-x-slash-b .62s cubic-bezier(.18, .72, .2, 1) .08s forwards;
-}
+.gate-intro::before { transform: translate(-50%, -50%) rotate(45deg); }
+.gate-intro::after  { transform: translate(-50%, -50%) rotate(-45deg); }
 
-/* A small central impact glint reinforces the crossing point. */
-.gate-flare {
+/* Logo starts at left-centre and flies to the exact top-left header position. */
+.intro-flying-logo {
   position: absolute;
-  z-index: 6;
-  left: 50%;
+  z-index: 8;
+  display: block;
+  left: 5vw;
   top: 50%;
-  width: 34px;
-  height: 34px;
+  width: clamp(245px, 28vw, 410px);
+  height: auto;
+  object-fit: contain;
+  transform: translateY(-50%);
+  transform-origin: left center;
+  filter: drop-shadow(0 0 12px rgba(225, 183, 100, .18));
+  animation: gd-logo-flight 1.75s cubic-bezier(.2, .72, .18, 1) .08s forwards;
+}
+.intro .brand-logo {
   opacity: 0;
-  transform: translate(-50%, -50%) rotate(45deg) scale(.25);
-  border: 2px solid rgba(255, 235, 180, .95);
-  box-shadow:
-    0 0 12px 4px rgba(255, 201, 91, .85),
-    inset 0 0 12px rgba(255, 231, 166, .65);
-  animation: katana-x-impact .34s ease-out .48s forwards;
+  transition: opacity .18s ease;
 }
-@keyframes katana-x-slash-a {
-  0%   { opacity: 0; transform: translate(-50%, -50%) rotate(-45deg) scaleX(0); }
-  18%  { opacity: 1; }
-  72%  { opacity: 1; transform: translate(-50%, -50%) rotate(-45deg) scaleX(1); }
-  100% { opacity: 0; transform: translate(-50%, -50%) rotate(-45deg) scaleX(1.04); }
+.intro.logo-arrived .brand-logo { opacity: 1; }
+
+@keyframes gd-logo-flight {
+  0% {
+    left: 5vw;
+    top: 50%;
+    width: clamp(245px, 28vw, 410px);
+    transform: translateY(-50%);
+    opacity: 1;
+  }
+  68% {
+    opacity: 1;
+  }
+  100% {
+    left: clamp(24px, 5vw, 82px);
+    top: 22px;
+    width: clamp(175px, 16vw, 235px);
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
-@keyframes katana-x-slash-b {
-  0%   { opacity: 0; transform: translate(-50%, -50%) rotate(45deg) scaleX(0); }
-  18%  { opacity: 1; }
-  72%  { opacity: 1; transform: translate(-50%, -50%) rotate(45deg) scaleX(1); }
-  100% { opacity: 0; transform: translate(-50%, -50%) rotate(45deg) scaleX(1.04); }
-}
-@keyframes katana-x-impact {
-  0% { opacity: 0; transform: translate(-50%, -50%) rotate(45deg) scale(.25); }
-  35% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-50%, -50%) rotate(45deg) scale(1.8); }
-}
-@keyframes katana-gate-top {
+@keyframes gd-door-top {
   to { transform: translate3d(0, -110vh, 0); }
 }
-@keyframes katana-gate-right {
+@keyframes gd-door-right {
   to { transform: translate3d(110vw, 0, 0); }
 }
-@keyframes katana-gate-bottom {
+@keyframes gd-door-bottom {
   to { transform: translate3d(0, 110vh, 0); }
 }
-@keyframes katana-gate-left {
+@keyframes gd-door-left {
   to { transform: translate3d(-110vw, 0, 0); }
 }
+@keyframes gd-gold-edge-fade {
+  to { opacity: 0; }
+}
 .gate-intro.is-finished { display: none; }
+
+@media (max-width: 760px) {
+  .intro-flying-logo {
+    left: 6vw;
+    width: min(68vw, 330px);
+  }
+  @keyframes gd-logo-flight {
+    0% {
+      left: 6vw;
+      top: 50%;
+      width: min(68vw, 330px);
+      transform: translateY(-50%);
+      opacity: 1;
+    }
+    68% { opacity: 1; }
+    100% {
+      left: 18px;
+      top: 18px;
+      width: 145px;
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .gate-intro { display: none !important; }
+  .intro .brand-logo { opacity: 1; }
 }

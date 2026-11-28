@@ -4,12 +4,22 @@ document.querySelectorAll('.social-links a[href="#"]').forEach((link) => {
 });
 
 
-// Remove the diagonal gate overlay once the intro reveal has completed.
+// Reveal the header logo when its animated copy reaches the header position.
 const gateIntro = document.querySelector('.gate-intro');
 if (gateIntro) {
+  const flyingLogo = gateIntro.querySelector('.intro-flying-logo');
   const openingPanel = gateIntro.querySelector('.gate-panel--top');
+  const introPage = document.querySelector('.intro');
+
+  if (flyingLogo && introPage) {
+    flyingLogo.addEventListener('animationend', () => {
+      introPage.classList.add('logo-arrived');
+    }, { once: true });
+  }
+
   if (openingPanel) {
     openingPanel.addEventListener('animationend', () => {
+      if (introPage) introPage.classList.add('logo-arrived');
       gateIntro.classList.add('is-finished');
       gateIntro.remove();
     }, { once: true });
