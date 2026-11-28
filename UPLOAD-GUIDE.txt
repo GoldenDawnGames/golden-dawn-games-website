@@ -1,0 +1,25 @@
+GOLDEN DAWN GAMES — SECONDARY PAGES UPDATE
+
+Upload these files/folders to the ROOT of your existing GitHub repository:
+- company.html
+- games.html
+- press-release.html
+- recruit.html
+- support.html
+- css/inner-pages.css
+- assets/images/inner-page-frame.png
+
+Do not delete or replace your existing index.html, css/style.css, js/main.js, CNAME, .github folder, app-ads.txt, or existing game pages.
+
+The new pages reuse the already-uploaded:
+- assets/images/golden-dawn-games-logo.png
+- Privacy Policy, Terms of Service and social URLs from the first-page setup.
+
+Page content:
+- About: Golden Dawn Games studio overview and direction.
+- Games: Claire's Dream and separate mobile portfolio.
+- Press Release: Claire's Dream production update, website update, and mobile portfolio.
+- Recruit: Coming Soon.
+- Support: goldendawngames@gmail.com, +91 70108 22669, address to be announced.
+
+After uploading, commit the files. GitHub Pages should serve them using the existing navigation links.
