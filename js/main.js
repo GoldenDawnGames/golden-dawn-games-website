@@ -25,3 +25,37 @@ if (gateIntro) {
     }, { once: true });
   }
 }
+
+
+// Shared accessible mobile slide-out navigation.
+(() => {
+  const openButton = document.querySelector('[data-menu-open]');
+  const menu = document.querySelector('.mobile-menu');
+  const backdrop = document.querySelector('.mobile-menu-backdrop');
+  if (!openButton || !menu || !backdrop) return;
+
+  const closeButtons = document.querySelectorAll('[data-menu-close]');
+  const setOpen = (open) => {
+    document.body.classList.toggle('mobile-menu-open', open);
+    openButton.setAttribute('aria-expanded', String(open));
+    openButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.setAttribute('aria-hidden', String(!open));
+    if (open) {
+      const firstLink = menu.querySelector('a');
+      if (firstLink) firstLink.focus();
+    } else {
+      openButton.focus();
+    }
+  };
+
+  openButton.addEventListener('click', () => {
+    setOpen(openButton.getAttribute('aria-expanded') !== 'true');
+  });
+  closeButtons.forEach((button) => button.addEventListener('click', () => setOpen(false)));
+  menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && document.body.classList.contains('mobile-menu-open')) {
+      setOpen(false);
+    }
+  });
+})();

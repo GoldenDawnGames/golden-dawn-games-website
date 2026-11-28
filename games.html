@@ -20,7 +20,24 @@
         <a href="recruit.html">Recruit</a>
         <a href="support.html">Support</a>
     </nav>
+    <button class="mobile-menu-toggle inner-menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" data-menu-open>
+      <span></span><span></span><span></span>
+    </button>
   </header>
+
+  <div class="mobile-menu-backdrop" data-menu-close></div>
+  <aside class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <button class="mobile-menu-close" type="button" aria-label="Close menu" data-menu-close>×</button>
+    <p class="mobile-menu-kicker">GOLDEN DAWN GAMES</p>
+    <nav aria-label="Mobile navigation">
+      <a href="company.html">About <span>↗</span></a>
+      <a href="games.html">Games <span>↗</span></a>
+      <a href="press-release.html">Press Release <span>↗</span></a>
+      <a href="recruit.html">Recruit <span>↗</span></a>
+      <a href="support.html">Support <span>↗</span></a>
+    </nav>
+  </aside>
+
   <main class="page-main games-main">
     <p class="page-kicker">Golden Dawn Games · Portfolio</p>
     <h1 class="page-title">Our Games</h1>
@@ -78,5 +95,5 @@
       <a href="index.html">Back to Home</a>
     </div>
   </footer>
-</body>
+  <script src="js/main.js"></script>\n</body>
 </html>

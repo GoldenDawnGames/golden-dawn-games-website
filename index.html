@@ -19,11 +19,6 @@
     <span class="gate-panel gate-panel--right"></span>
     <span class="gate-panel gate-panel--bottom"></span>
     <span class="gate-panel gate-panel--left"></span>
-    <svg class="gate-edge-shine" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 0 L98 98 M0 2 L100 100 M100 0 L2 98 M100 2 L0 100"
-            fill="none" stroke="white" stroke-width=".22" stroke-linecap="round"
-            vector-effect="non-scaling-stroke"/>
-    </svg>
     <img class="intro-flying-logo" src="assets/images/golden-dawn-games-logo.png" alt="" aria-hidden="true">
   </div>
   <main class="intro" aria-label="Golden Dawn Games introduction">
@@ -52,8 +47,25 @@
           <a href="recruit.html">Recruit</a>
           <a href="support.html">Support</a>
         </nav>
+        <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" data-menu-open>
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </header>
+
+  <div class="mobile-menu-backdrop" data-menu-close></div>
+  <aside class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <button class="mobile-menu-close" type="button" aria-label="Close menu" data-menu-close>×</button>
+    <p class="mobile-menu-kicker">GOLDEN DAWN GAMES</p>
+    <nav aria-label="Mobile navigation">
+      <a href="company.html">About <span>↗</span></a>
+      <a href="games.html">Games <span>↗</span></a>
+      <a href="press-release.html">Press Release <span>↗</span></a>
+      <a href="recruit.html">Recruit <span>↗</span></a>
+      <a href="support.html">Support <span>↗</span></a>
+    </nav>
+  </aside>
+
 
 
     <footer class="site-footer">

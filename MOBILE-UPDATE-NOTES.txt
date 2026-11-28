@@ -1,0 +1,24 @@
+GOLDEN DAWN GAMES WEBSITE — MOBILE RESPONSIVE UPDATE
+
+Included:
+- Removed all visible borders/outlines/shadows from X-shaped black intro gate panels so no white seam line is drawn.
+- Mobile homepage: Claire's seated character is centred using a portrait-aware image crop.
+- Mobile homepage: Golden Dawn Games logo remains at top-left; hamburger menu at top-right.
+- Hamburger opens a right-side slide-out menu with About, Games, Press Release, Recruit and Support.
+- Homepage press release, social links and privacy/terms links are placed in a scrollable footer below the hero content.
+- All inner pages use the same mobile hamburger menu and retain their existing page content.
+- Mobile page background uses the supplied portrait gold-frame artwork at its natural aspect ratio, repeated vertically as needed.
+- Responsive layouts refined for games, press-release tabs, cards, images, contact details and footer.
+
+Replace these files in the GitHub repository:
+- index.html
+- company.html
+- games.html
+- press-release.html
+- recruit.html
+- support.html
+- css/style.css
+- css/inner-pages.css
+- js/main.js
+
+Keep the assets/images folder and all existing image assets unchanged.
