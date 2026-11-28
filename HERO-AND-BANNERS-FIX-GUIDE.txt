@@ -1,0 +1,17 @@
+GOLDEN DAWN GAMES — HERO LAYERING AND MOBILE BANNER UPDATE
+
+Changes:
+1. Replaced Pixo Rush and Block Rush banner artwork with the two newly supplied images.
+2. Both banners are 1920x1080 (16:9).
+3. Fixed the homepage scene stacking. The Claire's Dream background is now the base layer; the logo, navigation, footer and smoke remain above it.
+4. The diagonal gate overlay has a transparent outer container and translucent gate panels. The actual homepage is visible beneath the opening animation; no solid black full-screen overlay remains.
+5. Added an image preload and high-priority decoding hint for the homepage hero image.
+6. The original Golden Dawn Games logo asset is unchanged. HitPong, Cube Frenzy and Claire's Dream banners are unchanged.
+
+Upload / replace:
+- index.html
+- css/style.css
+- assets/images/game-banners/pixo-rush-banner.png
+- assets/images/game-banners/block-rush-banner.png
+
+Keep the existing directory structure. No other files need to be replaced.

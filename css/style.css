@@ -9,10 +9,10 @@
 html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #050607; }
 body { color: var(--ivory); font-family: 'Manrope', Arial, sans-serif; }
 a { color: inherit; text-decoration: none; }
-.intro { position: relative; isolation: isolate; width: 100%; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; background: #08090a; }
-.scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; overflow: hidden; background: #020203; }
-.title-background { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-width: 100%; min-height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; opacity: .88; filter: brightness(.78) contrast(1.08); user-select: none; }
-.background-vignette { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.06) 28%, rgba(0,0,0,.02) 55%, rgba(0,0,0,.58) 100%), linear-gradient(90deg, rgba(0,0,0,.22), transparent 24%, transparent 76%, rgba(0,0,0,.22)); pointer-events: none; }
+.intro { position: relative; isolation: isolate; width: 100%; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; background: transparent; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; background: #020203; }
+.title-background { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; min-width: 100%; min-height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; opacity: .88; filter: brightness(.78) contrast(1.08); user-select: none; }
+.background-vignette { position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.06) 28%, rgba(0,0,0,.02) 55%, rgba(0,0,0,.58) 100%), linear-gradient(90deg, rgba(0,0,0,.22), transparent 24%, transparent 76%, rgba(0,0,0,.22)); pointer-events: none; }
 
 /* Slow, low-contrast atmospheric smoke drifting through Claire's Dream. */
 .smoke-layer {
@@ -159,15 +159,16 @@ a { color: inherit; text-decoration: none; }
   z-index: 9999;
   overflow: hidden;
   pointer-events: none;
-  background: #050506;
+  background: transparent;
 }
 .gate-panel {
   position: absolute;
   inset: 0;
   display: block;
   background:
-    radial-gradient(ellipse at 50% 50%, rgba(202, 158, 86, .13), transparent 30%),
-    linear-gradient(145deg, #11100e 0%, #050506 58%, #0b0907 100%);
+    radial-gradient(ellipse at 50% 50%, rgba(202, 158, 86, .16), transparent 34%),
+    linear-gradient(145deg, rgba(25, 22, 19, .72) 0%, rgba(5, 5, 6, .58) 58%, rgba(22, 17, 12, .68) 100%);
+  backdrop-filter: blur(2px);
   filter: drop-shadow(0 0 10px rgba(206, 163, 92, .16));
   will-change: transform;
 }
@@ -218,4 +219,16 @@ a { color: inherit; text-decoration: none; }
 .gate-intro.is-finished { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .gate-intro { display: none; }
+}
+
+
+/* The homepage remains rendered beneath the gate animation at all times. */
+.intro > .scene { z-index: 0; }
+.intro > .site-header,
+.intro > .site-footer { z-index: 10; }
+.intro > .edge-signature { z-index: 8; }
+.gate-intro { background: transparent !important; }
+.gate-panel { opacity: .82; }
+@media (prefers-reduced-motion: reduce) {
+  .gate-intro { display: none !important; }
 }
