@@ -150,8 +150,7 @@ a { color: inherit; text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
-/* KATANA INTRO — solid black cover, slash and gate split share one diagonal axis. */
-:root { --gate-slash-angle: -45deg; }
+/* KATANA INTRO — twin diagonal cuts align with the X-shaped gate split. */
 .gate-intro {
   position: fixed;
   inset: 0;
@@ -170,33 +169,41 @@ a { color: inherit; text-decoration: none; }
   filter: none !important;
   will-change: transform;
 }
+
+/* Four opaque black triangular leaves meet at the centre; their seams form an X. */
 .gate-panel--top {
   clip-path: polygon(0 0, 100% 0, 50% 50%);
-  animation: katana-gate-top 1.35s cubic-bezier(.78, 0, .18, 1) 0.72s forwards;
+  animation: katana-gate-top 1.35s cubic-bezier(.78, 0, .18, 1) .86s forwards;
 }
 .gate-panel--right {
   clip-path: polygon(100% 0, 100% 100%, 50% 50%);
-  animation: katana-gate-right 1.35s cubic-bezier(.78, 0, .18, 1) 0.72s forwards;
+  animation: katana-gate-right 1.35s cubic-bezier(.78, 0, .18, 1) .86s forwards;
 }
 .gate-panel--bottom {
   clip-path: polygon(0 100%, 100% 100%, 50% 50%);
-  animation: katana-gate-bottom 1.35s cubic-bezier(.78, 0, .18, 1) 0.72s forwards;
+  animation: katana-gate-bottom 1.35s cubic-bezier(.78, 0, .18, 1) .86s forwards;
 }
 .gate-panel--left {
   clip-path: polygon(0 0, 0 100%, 50% 50%);
-  animation: katana-gate-left 1.35s cubic-bezier(.78, 0, .18, 1) 0.72s forwards;
+  animation: katana-gate-left 1.35s cubic-bezier(.78, 0, .18, 1) .86s forwards;
 }
 
-/* The slash travels bottom-left to top-right across the black cover. */
+/* The slash container is centred; its two blades form a precise X. */
 .katana-slash {
   position: absolute;
   z-index: 5;
+  inset: 0;
+  pointer-events: none;
+}
+.katana-slash::before,
+.katana-slash::after {
+  content: "";
+  position: absolute;
   left: 50%;
   top: 50%;
   width: 175vmax;
   height: 5px;
   opacity: 0;
-  transform: translate(-50%, -50%) rotate(var(--gate-slash-angle)) scaleX(0);
   transform-origin: 50% 50%;
   background: linear-gradient(90deg,
     transparent 0%,
@@ -210,48 +217,48 @@ a { color: inherit; text-decoration: none; }
     0 0 5px 2px rgba(255, 213, 132, .95),
     0 0 18px 7px rgba(255, 174, 52, .7),
     0 0 42px 15px rgba(255, 125, 28, .28);
-  animation: katana-slash-cut .62s cubic-bezier(.18, .72, .2, 1) .08s forwards;
 }
-.katana-slash::before,
-.katana-slash::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 100%;
-  height: 1px;
-  transform: translateY(-50%);
-  background: linear-gradient(90deg, transparent, rgba(255,255,235,.95), transparent);
+.katana-slash::before {
+  transform: translate(-50%, -50%) rotate(-45deg) scaleX(0);
+  animation: katana-x-slash-a .62s cubic-bezier(.18, .72, .2, 1) .08s forwards;
 }
 .katana-slash::after {
-  height: 20px;
-  filter: blur(10px);
-  background: linear-gradient(90deg, transparent, rgba(255,174,54,.75), transparent);
+  transform: translate(-50%, -50%) rotate(45deg) scaleX(0);
+  animation: katana-x-slash-b .62s cubic-bezier(.18, .72, .2, 1) .08s forwards;
 }
+
+/* A small central impact glint reinforces the crossing point. */
 .gate-flare {
   position: absolute;
   z-index: 6;
   left: 50%;
   top: 50%;
-  width: 175vmax;
-  height: 2px;
+  width: 34px;
+  height: 34px;
   opacity: 0;
-  transform: translate(-50%, -50%) rotate(var(--gate-slash-angle)) scaleX(0);
-  transform-origin: 50% 50%;
-  background: linear-gradient(90deg, transparent, rgba(255, 231, 166, .95), #fff, rgba(255, 188, 78, .9), transparent);
-  box-shadow: 0 0 18px 5px rgba(255, 184, 73, .5);
-  animation: katana-impact .34s ease-out .48s forwards;
+  transform: translate(-50%, -50%) rotate(45deg) scale(.25);
+  border: 2px solid rgba(255, 235, 180, .95);
+  box-shadow:
+    0 0 12px 4px rgba(255, 201, 91, .85),
+    inset 0 0 12px rgba(255, 231, 166, .65);
+  animation: katana-x-impact .34s ease-out .48s forwards;
 }
-@keyframes katana-slash-cut {
-  0%   { opacity: 0; transform: translate(-50%, -50%) rotate(var(--gate-slash-angle)) scaleX(0); }
+@keyframes katana-x-slash-a {
+  0%   { opacity: 0; transform: translate(-50%, -50%) rotate(-45deg) scaleX(0); }
   18%  { opacity: 1; }
-  72%  { opacity: 1; transform: translate(-50%, -50%) rotate(var(--gate-slash-angle)) scaleX(1); }
-  100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--gate-slash-angle)) scaleX(1.04); }
+  72%  { opacity: 1; transform: translate(-50%, -50%) rotate(-45deg) scaleX(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(-45deg) scaleX(1.04); }
 }
-@keyframes katana-impact {
-  0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--gate-slash-angle)) scaleX(.1); }
+@keyframes katana-x-slash-b {
+  0%   { opacity: 0; transform: translate(-50%, -50%) rotate(45deg) scaleX(0); }
+  18%  { opacity: 1; }
+  72%  { opacity: 1; transform: translate(-50%, -50%) rotate(45deg) scaleX(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(45deg) scaleX(1.04); }
+}
+@keyframes katana-x-impact {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(45deg) scale(.25); }
   35% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--gate-slash-angle)) scaleX(1.8); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(45deg) scale(1.8); }
 }
 @keyframes katana-gate-top {
   to { transform: translate3d(0, -110vh, 0); }
@@ -269,14 +276,3 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .gate-intro { display: none !important; }
 }
-
-
-/* Exact alignment: the slash, impact flash and diagonal gate split share the same centre and angle. */
-.katana-slash,
-.gate-flare {
-  left: 50%;
-  top: 50%;
-  transform-origin: 50% 50%;
-}
-.katana-slash { rotate: 0deg; }
-.gate-flare { rotate: 0deg; }

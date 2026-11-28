@@ -1,0 +1,14 @@
+GOLDEN DAWN GAMES — X-SHAPED KATANA INTRO UPDATE
+
+The gate-opening split remains X-shaped.
+The katana effect is now also an X:
+- Two luminous golden-white diagonal slashes cross at the exact centre.
+- One stroke runs bottom-left to top-right.
+- The second runs top-left to bottom-right.
+- Both animate together and match the two diagonal seams of the four black gate panels.
+- The black panels remain fully opaque until they slide outward and reveal the homepage.
+
+Replace only:
+- css/style.css
+
+Keep index.html, the original logo, Claire's Dream background, smoke and all game banners unchanged.
