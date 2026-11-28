@@ -27,3 +27,17 @@ PRESS RELEASE PAGE:
 
 Do not replace index.html, css/style.css, js/main.js, CNAME, app-ads.txt, or existing company/recruit/support pages.
 The homepage and its smoke effect remain unchanged.
+
+LATEST GAMES PAGE DESIGN UPDATE:
+- Added assets/images/game-banners/mobile-games-worlds-1920x1080.jpg (exact 1920x1080).
+- Redesigned the Mobile Games area with a panoramic banner and compact landscape game rows. Original user-supplied app images are displayed without cropping.
+- Changed the shared site headers to white across all pages and use the transparent dark/gold Golden Dawn wordmark. The homepage hero artwork and smoke effect are unchanged.
+Additional files for this design pass:
+- index.html
+- css/style.css
+- company.html
+- games.html
+- press-release.html
+- recruit.html
+- support.html
+- assets/images/game-banners/mobile-games-worlds-1920x1080.jpg
