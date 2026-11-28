@@ -1,0 +1,32 @@
+GOLDEN DAWN GAMES — GLOBAL BACKGROUND & GAME BANNER UPDATE
+
+This update applies the white-and-gold visual system across all secondary pages and improves the homepage background fill.
+
+WHAT CHANGED
+- Intro page: Claire's Dream background uses full-viewport proportional cover sizing; smoke effect is preserved.
+- About, Games, Press Release, Recruit and Support: shared white header, no black header/footer bands, white-and-gold ornamental background.
+- Mobile secondary pages: portrait adaptation of the same white-and-gold ornamental background.
+- Games page: five consistent 1920x1080 game banners (Claire's Dream, Pixo Rush, Block Rush, HitPong, Cube Frenzy).
+- Mobile game cards show complete banner artwork in 16:9 frames, without stretching portrait screenshots.
+- Original Golden Dawn Games logo file remains unchanged. The existing dark-ink contrast version is used on white secondary-page headers for readability; the homepage keeps the original logo.
+
+UPLOAD / REPLACE IN THE ROOT OF THE EXISTING GITHUB REPOSITORY
+Replace:
+- company.html
+- games.html
+- press-release.html
+- recruit.html
+- support.html
+- css/inner-pages.css
+- css/style.css
+
+Add / replace assets:
+- assets/images/inner-page-frame-mobile.png
+- assets/images/golden-dawn-games-logo-dark.png
+- assets/images/game-banners/claires-dream-banner.png
+- assets/images/game-banners/pixo-rush-banner.png
+- assets/images/game-banners/block-rush-banner.png
+- assets/images/game-banners/hitpong-banner.png
+- assets/images/game-banners/cube-frenzy-banner.png
+
+Do not replace index.html, the original logo asset, or the original Claire's Dream intro background. The homepage's original logo and smoke effect remain in place.

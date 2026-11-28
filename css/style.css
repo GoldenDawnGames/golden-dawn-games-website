@@ -9,9 +9,9 @@
 html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #050607; }
 body { color: var(--ivory); font-family: 'Manrope', Arial, sans-serif; }
 a { color: inherit; text-decoration: none; }
-.intro { position: relative; isolation: isolate; width: 100%; height: 100svh; min-height: 520px; overflow: hidden; background: #08090a; }
-.scene { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: #020203; }
-.title-background { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center center; opacity: .88; filter: brightness(.78) contrast(1.08); user-select: none; }
+.intro { position: relative; isolation: isolate; width: 100%; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; background: #08090a; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; overflow: hidden; background: #020203; }
+.title-background { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-width: 100%; min-height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; opacity: .88; filter: brightness(.78) contrast(1.08); user-select: none; }
 .background-vignette { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.06) 28%, rgba(0,0,0,.02) 55%, rgba(0,0,0,.58) 100%), linear-gradient(90deg, rgba(0,0,0,.22), transparent 24%, transparent 76%, rgba(0,0,0,.22)); pointer-events: none; }
 
 /* Slow, low-contrast atmospheric smoke drifting through Claire's Dream. */
@@ -150,18 +150,3 @@ a { color: inherit; text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
-
-
-/* Unified white-and-gold studio header across the entire site. */
-.site-header {
-  height: 118px;
-  background: rgba(255,255,255,.98);
-  border-bottom: 1px solid rgba(185,133,55,.34);
-}
-.site-header .main-nav a { color: #4c4439; }
-.site-header .main-nav a:hover,
-.site-header .main-nav a[aria-current="page"] { color: #a8752c; }
-.site-header .main-nav a::after { background: #b98537; }
-@media (max-width: 760px) {
-  .site-header { height: 118px; }
-}
