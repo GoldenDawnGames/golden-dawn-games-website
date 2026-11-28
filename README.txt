@@ -28,3 +28,9 @@ GitHub import:
 
 Atmospheric smoke:
 The first page includes a lightweight CSS-only drifting mist animation. It is layered over the background image and behind the site navigation/footer. It respects reduced-motion settings and does not require additional libraries.
+
+External links configured in index.html:
+- Privacy Policy: TermsFeed URL supplied by the studio
+- Terms of Service: TermsFeed URL supplied by the studio
+- Instagram, LinkedIn, YouTube and X: official Golden Dawn Games social URLs supplied by the studio
+All external links open in a new tab.
