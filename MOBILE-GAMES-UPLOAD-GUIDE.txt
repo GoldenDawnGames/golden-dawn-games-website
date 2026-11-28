@@ -1,0 +1,14 @@
+GOLDEN DAWN GAMES — MOBILE GAME ICONS AND STORE LINKS
+
+Upload/replace these files in the ROOT of your existing GitHub repository:
+- games.html
+- press-release.html
+- css/inner-pages.css
+- assets/images/mobile-games/pixo-rush.png
+- assets/images/mobile-games/block-rush.png
+- assets/images/mobile-games/hitpong.png
+- assets/images/mobile-games/cube-frenzy.png
+
+The Games and Press Release pages now show each supplied app icon beside the game name and category. Each row is clickable and opens the corresponding Google Play listing in a new tab. The arrow at the right indicates the external store link.
+
+Do not replace index.html or the homepage CSS/JS. Keep the existing folder structure.
