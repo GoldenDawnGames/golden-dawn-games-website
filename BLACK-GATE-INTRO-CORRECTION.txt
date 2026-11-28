@@ -1,0 +1,14 @@
+GOLDEN DAWN GAMES — BLACK GATE INTRO CORRECTION
+
+The opening animation now uses fully opaque black gate panels.
+The overlay wrapper itself is transparent, so it does not paint a separate blank screen.
+The actual Claire's Dream homepage is loaded and rendered underneath the panels from the first frame.
+As the four black panels slide out from the centre toward the screen edges, they reveal the homepage behind them.
+
+The main homepage image is NOT dimmed or made transparent by the animation.
+The original logo, navigation, footer, smoke and background remain unchanged.
+
+Replace in the GitHub repository:
+- css/style.css
+
+Keep index.html and all image assets from the previous update.
