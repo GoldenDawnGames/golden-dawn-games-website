@@ -1,0 +1,12 @@
+GOLDEN DAWN GAMES — SOLID BLACK GATE PANEL FIX
+
+The four opening gate panels are now pure opaque black (#000000).
+They do not use transparency, opacity fading, blending, or blur.
+The animation moves the panels only; it does not animate their opacity.
+The gate container itself remains transparent, so the black appears only where the four gate shapes cover the screen.
+The Claire's Dream homepage remains loaded underneath and is revealed as the black panels move out.
+
+Replace only:
+- css/style.css
+
+Hard-refresh the live site after upload (Ctrl + F5).

@@ -165,9 +165,10 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   inset: 0;
   display: block;
-  /* Solid black gate panels; the homepage is fully rendered underneath. */
-  background: #000;
-  filter: drop-shadow(0 0 10px rgba(206, 163, 92, .16));
+  background: #000000 !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal;
+  filter: none;
   will-change: transform;
 }
 .gate-panel--top {
@@ -197,18 +198,10 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 0 24px 5px rgba(214, 169, 95, .22);
   animation: gate-flare-out .7s ease-out .12s forwards;
 }
-@keyframes gate-open-top {
-  to { transform: translate3d(0, -105vh, 0); opacity: .98; }
-}
-@keyframes gate-open-right {
-  to { transform: translate3d(105vw, 0, 0); opacity: .98; }
-}
-@keyframes gate-open-bottom {
-  to { transform: translate3d(0, 105vh, 0); opacity: .98; }
-}
-@keyframes gate-open-left {
-  to { transform: translate3d(-105vw, 0, 0); opacity: .98; }
-}
+@keyframes gate-open-top { to { transform: translate3d(0, -105vh, 0); } }
+@keyframes gate-open-right { to { transform: translate3d(105vw, 0, 0); } }
+@keyframes gate-open-bottom { to { transform: translate3d(0, 105vh, 0); } }
+@keyframes gate-open-left { to { transform: translate3d(-105vw, 0, 0); } }
 @keyframes gate-flare-out {
   0% { opacity: 0; width: 0; }
   35% { opacity: 1; width: min(30vw, 420px); }
@@ -229,4 +222,24 @@ a { color: inherit; text-decoration: none; }
 .gate-panel { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .gate-intro { display: none !important; }
+}
+
+
+/* FINAL BLACK GATE OVERRIDE — no translucent panels or opacity fade. */
+.gate-intro {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  background: transparent !important;
+  opacity: 1 !important;
+}
+.gate-intro .gate-panel,
+.gate-intro .gate-panel--top,
+.gate-intro .gate-panel--right,
+.gate-intro .gate-panel--bottom,
+.gate-intro .gate-panel--left {
+  background: #000000 !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  filter: none !important;
 }
