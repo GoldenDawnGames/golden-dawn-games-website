@@ -150,96 +150,120 @@ a { color: inherit; text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
-
-
-/* Opening reveal: four dark panels meet in a diagonal cross, then travel to the four corners. */
+/* KATANA INTRO — solid black cover, a gold slash, then the four gates open. */
 .gate-intro {
   position: fixed;
   inset: 0;
   z-index: 9999;
   overflow: hidden;
   pointer-events: none;
-  background: transparent;
+  background: transparent !important;
+  isolation: isolate;
 }
 .gate-panel {
   position: absolute;
   inset: 0;
   display: block;
-  background: #000000 !important;
+  background: #000 !important;
   opacity: 1 !important;
-  mix-blend-mode: normal;
-  filter: none;
+  filter: none !important;
   will-change: transform;
 }
 .gate-panel--top {
   clip-path: polygon(0 0, 100% 0, 50% 50%);
-  animation: gate-open-top 1.55s cubic-bezier(.76, 0, .22, 1) .12s forwards;
+  animation: katana-gate-top 1.35s cubic-bezier(.78, 0, .18, 1) 0.72s forwards;
 }
 .gate-panel--right {
   clip-path: polygon(100% 0, 100% 100%, 50% 50%);
-  animation: gate-open-right 1.55s cubic-bezier(.76, 0, .22, 1) .12s forwards;
+  animation: katana-gate-right 1.35s cubic-bezier(.78, 0, .18, 1) 0.72s forwards;
 }
 .gate-panel--bottom {
   clip-path: polygon(0 100%, 100% 100%, 50% 50%);
-  animation: gate-open-bottom 1.55s cubic-bezier(.76, 0, .22, 1) .12s forwards;
+  animation: katana-gate-bottom 1.35s cubic-bezier(.78, 0, .18, 1) 0.72s forwards;
 }
 .gate-panel--left {
   clip-path: polygon(0 0, 0 100%, 50% 50%);
-  animation: gate-open-left 1.55s cubic-bezier(.76, 0, .22, 1) .12s forwards;
+  animation: katana-gate-left 1.35s cubic-bezier(.78, 0, .18, 1) 0.72s forwards;
+}
+
+/* The slash travels bottom-left to top-right across the black cover. */
+.katana-slash {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  width: 175vmax;
+  height: 5px;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-45deg) scaleX(0);
+  transform-origin: 50% 50%;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 190, 75, .12) 12%,
+    #ffe7a6 42%,
+    #fffdf2 50%,
+    #ffd36e 58%,
+    rgba(255, 170, 50, .18) 88%,
+    transparent 100%);
+  box-shadow:
+    0 0 5px 2px rgba(255, 213, 132, .95),
+    0 0 18px 7px rgba(255, 174, 52, .7),
+    0 0 42px 15px rgba(255, 125, 28, .28);
+  animation: katana-slash-cut .62s cubic-bezier(.18, .72, .2, 1) .08s forwards;
+}
+.katana-slash::before,
+.katana-slash::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,235,.95), transparent);
+}
+.katana-slash::after {
+  height: 20px;
+  filter: blur(10px);
+  background: linear-gradient(90deg, transparent, rgba(255,174,54,.75), transparent);
 }
 .gate-flare {
   position: absolute;
+  z-index: 6;
   left: 50%;
   top: 50%;
-  width: min(30vw, 420px);
-  height: 1px;
-  transform: translate(-50%, -50%);
-  background: linear-gradient(90deg, transparent, rgba(238, 204, 145, .95), transparent);
-  box-shadow: 0 0 24px 5px rgba(214, 169, 95, .22);
-  animation: gate-flare-out .7s ease-out .12s forwards;
+  width: min(42vw, 560px);
+  height: 2px;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 231, 166, .95), #fff, rgba(255, 188, 78, .9), transparent);
+  box-shadow: 0 0 18px 5px rgba(255, 184, 73, .5);
+  animation: katana-impact .34s ease-out .48s forwards;
 }
-@keyframes gate-open-top { to { transform: translate3d(0, -105vh, 0); } }
-@keyframes gate-open-right { to { transform: translate3d(105vw, 0, 0); } }
-@keyframes gate-open-bottom { to { transform: translate3d(0, 105vh, 0); } }
-@keyframes gate-open-left { to { transform: translate3d(-105vw, 0, 0); } }
-@keyframes gate-flare-out {
-  0% { opacity: 0; width: 0; }
-  35% { opacity: 1; width: min(30vw, 420px); }
-  100% { opacity: 0; width: min(60vw, 820px); }
+@keyframes katana-slash-cut {
+  0%   { opacity: 0; transform: translate(-50%, -50%) rotate(-45deg) scaleX(0); }
+  18%  { opacity: 1; }
+  72%  { opacity: 1; transform: translate(-50%, -50%) rotate(-45deg) scaleX(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(-45deg) scaleX(1.04); }
+}
+@keyframes katana-impact {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-45deg) scaleX(.1); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(-45deg) scaleX(1.8); }
+}
+@keyframes katana-gate-top {
+  to { transform: translate3d(0, -110vh, 0); }
+}
+@keyframes katana-gate-right {
+  to { transform: translate3d(110vw, 0, 0); }
+}
+@keyframes katana-gate-bottom {
+  to { transform: translate3d(0, 110vh, 0); }
+}
+@keyframes katana-gate-left {
+  to { transform: translate3d(-110vw, 0, 0); }
 }
 .gate-intro.is-finished { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .gate-intro { display: none; }
-}
-
-
-/* The homepage remains rendered beneath the gate animation at all times. */
-.intro > .scene { z-index: 0; }
-.intro > .site-header,
-.intro > .site-footer { z-index: 10; }
-.intro > .edge-signature { z-index: 8; }
-.gate-intro { background: transparent !important; }
-.gate-panel { opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
   .gate-intro { display: none !important; }
-}
-
-
-/* FINAL BLACK GATE OVERRIDE — no translucent panels or opacity fade. */
-.gate-intro {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 99999 !important;
-  background: transparent !important;
-  opacity: 1 !important;
-}
-.gate-intro .gate-panel,
-.gate-intro .gate-panel--top,
-.gate-intro .gate-panel--right,
-.gate-intro .gate-panel--bottom,
-.gate-intro .gate-panel--left {
-  background: #000000 !important;
-  opacity: 1 !important;
-  mix-blend-mode: normal !important;
-  filter: none !important;
 }

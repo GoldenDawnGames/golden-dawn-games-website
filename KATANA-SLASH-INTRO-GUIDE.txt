@@ -1,0 +1,15 @@
+GOLDEN DAWN GAMES — KATANA SLASH INTRO UPDATE
+
+The intro now follows this sequence:
+1. Four fully opaque black gate panels cover the screen. The main homepage is loaded underneath and is not dimmed.
+2. A bright gold/white katana slash travels diagonally from the bottom-left toward the top-right.
+3. Immediately after the slash, the four black panels slide outward from the centre toward the four corners.
+4. The full-brightness Claire's Dream homepage appears behind the opening gates.
+
+The yellow/gold slash is a solid luminous blade streak, not a translucent overlay across the homepage. The black panels are forced to opacity 1 and pure black. The overlay wrapper itself remains transparent so the homepage is revealed when panels move away.
+
+Replace in GitHub:
+- index.html
+- css/style.css
+
+All logo, background, smoke and game banner assets remain unchanged.
