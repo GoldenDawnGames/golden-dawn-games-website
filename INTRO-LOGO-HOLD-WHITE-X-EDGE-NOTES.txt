@@ -1,0 +1,12 @@
+GOLDEN DAWN GAMES INTRO — LOGO HOLD + WHITE X-EDGE SHINE
+
+Changes:
+- The original logo fades in at left-centre.
+- It remains at centre for approximately 2.5 seconds.
+- It then flies smoothly to the existing top-left header position.
+- The four black X-gate panels begin opening as the logo starts its flight.
+- A thin white glowing outline traces the X-shaped gate edges, then fades as the doors open.
+- No katana, slash, yellow line, or logo artwork modification.
+
+Replace index.html and css/style.css in the GitHub repository.
+All other site files and assets remain unchanged.

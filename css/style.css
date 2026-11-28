@@ -174,23 +174,23 @@ a { color: inherit; text-decoration: none; }
 /* Four opaque black doors meet at the centre to create the X-shaped seam. */
 .gate-panel--top {
   clip-path: polygon(0 0, 100% 0, 50% 50%);
-  animation: gd-xdoor-top 1.55s cubic-bezier(.78, 0, .18, 1) 1.35s forwards;
+  animation: gd-xdoor-top 1.55s cubic-bezier(.78, 0, .18, 1) 3.0s forwards;
 }
 .gate-panel--right {
   clip-path: polygon(100% 0, 100% 100%, 50% 50%);
-  animation: gd-xdoor-right 1.55s cubic-bezier(.78, 0, .18, 1) 1.35s forwards;
+  animation: gd-xdoor-right 1.55s cubic-bezier(.78, 0, .18, 1) 3.0s forwards;
 }
 .gate-panel--bottom {
   clip-path: polygon(0 100%, 100% 100%, 50% 50%);
-  animation: gd-xdoor-bottom 1.55s cubic-bezier(.78, 0, .18, 1) 1.35s forwards;
+  animation: gd-xdoor-bottom 1.55s cubic-bezier(.78, 0, .18, 1) 3.0s forwards;
 }
 .gate-panel--left {
   clip-path: polygon(0 0, 0 100%, 50% 50%);
-  animation: gd-xdoor-left 1.55s cubic-bezier(.78, 0, .18, 1) 1.35s forwards;
+  animation: gd-xdoor-left 1.55s cubic-bezier(.78, 0, .18, 1) 3.0s forwards;
 }
 
 
-/* The original logo begins at left-centre, then flies to its fixed header position. */
+/* Original Golden Dawn Games logo: centre-left reveal, 2.5s hold, then flight to header. */
 .intro-flying-logo {
   position: absolute;
   z-index: 8;
@@ -204,7 +204,7 @@ a { color: inherit; text-decoration: none; }
   transform: translateY(-50%) scale(1.08);
   transform-origin: left center;
   filter: none;
-  animation: gd-logo-fly-to-header 1.2s cubic-bezier(.22, .75, .22, 1) .12s forwards;
+  animation: gd-logo-hold-and-fly 4.2s cubic-bezier(.22, .75, .22, 1) .12s forwards;
 }
 .intro .brand-logo {
   opacity: 0;
@@ -212,13 +212,18 @@ a { color: inherit; text-decoration: none; }
 }
 .intro.logo-arrived .brand-logo { opacity: 1; }
 
-@keyframes gd-logo-fly-to-header {
+@keyframes gd-logo-hold-and-fly {
   0% {
     opacity: 0;
     top: 50%;
     transform: translateY(-50%) scale(1.08);
   }
-  14% {
+  8% {
+    opacity: 1;
+    top: 50%;
+    transform: translateY(-50%) scale(1.08);
+  }
+  68% {
     opacity: 1;
     top: 50%;
     transform: translateY(-50%) scale(1.08);
@@ -229,6 +234,27 @@ a { color: inherit; text-decoration: none; }
     transform: translateY(0) scale(1);
   }
 }
+
+/* Thin white shine traces both edges of the X-shaped gate seams. */
+.gate-edge-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 0 2px rgba(255,255,255,.9))
+          drop-shadow(0 0 7px rgba(255,255,255,.35));
+  animation: gd-x-edge-shine 4.8s ease .12s forwards;
+}
+@keyframes gd-x-edge-shine {
+  0%, 3% { opacity: 0; }
+  10%, 58% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 @keyframes gd-xdoor-top {
   to { transform: translate3d(0, -110vh, 0); }
 }
@@ -248,9 +274,10 @@ a { color: inherit; text-decoration: none; }
     left: 18px;
     width: 145px;
   }
-  @keyframes gd-logo-fly-to-header {
+  @keyframes gd-logo-hold-and-fly {
     0% { opacity: 0; top: 50%; transform: translateY(-50%) scale(1.08); }
-    14% { opacity: 1; top: 50%; transform: translateY(-50%) scale(1.08); }
+    8% { opacity: 1; top: 50%; transform: translateY(-50%) scale(1.08); }
+    68% { opacity: 1; top: 50%; transform: translateY(-50%) scale(1.08); }
     100% { opacity: 1; top: 18px; transform: translateY(0) scale(1); }
   }
 }
