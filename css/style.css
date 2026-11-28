@@ -174,37 +174,37 @@ a { color: inherit; text-decoration: none; }
 /* Four opaque black doors meet at the centre to create the X-shaped seam. */
 .gate-panel--top {
   clip-path: polygon(0 0, 100% 0, 50% 50%);
-  animation: gd-xdoor-top 1.55s cubic-bezier(.78, 0, .18, 1) 3.0s forwards;
+  animation: gd-xdoor-top 1.55s cubic-bezier(.78, 0, .18, 1) 3.15s forwards;
 }
 .gate-panel--right {
   clip-path: polygon(100% 0, 100% 100%, 50% 50%);
-  animation: gd-xdoor-right 1.55s cubic-bezier(.78, 0, .18, 1) 3.0s forwards;
+  animation: gd-xdoor-right 1.55s cubic-bezier(.78, 0, .18, 1) 3.15s forwards;
 }
 .gate-panel--bottom {
   clip-path: polygon(0 100%, 100% 100%, 50% 50%);
-  animation: gd-xdoor-bottom 1.55s cubic-bezier(.78, 0, .18, 1) 3.0s forwards;
+  animation: gd-xdoor-bottom 1.55s cubic-bezier(.78, 0, .18, 1) 3.15s forwards;
 }
 .gate-panel--left {
   clip-path: polygon(0 0, 0 100%, 50% 50%);
-  animation: gd-xdoor-left 1.55s cubic-bezier(.78, 0, .18, 1) 3.0s forwards;
+  animation: gd-xdoor-left 1.55s cubic-bezier(.78, 0, .18, 1) 3.15s forwards;
 }
 
 
-/* Original Golden Dawn Games logo: centre-left reveal, 2.5s hold, then flight to header. */
+/* Logo intro: rise and fade into centre, hold, then fly to the top-left header. */
 .intro-flying-logo {
   position: absolute;
   z-index: 8;
   display: block;
-  left: clamp(24px, 5vw, 82px);
+  left: 50%;
   top: 50%;
-  width: clamp(175px, 16vw, 235px);
+  width: clamp(245px, 28vw, 410px);
   height: auto;
   object-fit: contain;
   opacity: 0;
-  transform: translateY(-50%) scale(1.08);
-  transform-origin: left center;
+  transform: translate(-50%, -42%);
+  transform-origin: center center;
   filter: none;
-  animation: gd-logo-hold-and-fly 4.2s cubic-bezier(.22, .75, .22, 1) .12s forwards;
+  animation: gd-logo-centre-hold-flight 4.7s cubic-bezier(.22, .75, .22, 1) .1s forwards;
 }
 .intro .brand-logo {
   opacity: 0;
@@ -212,49 +212,39 @@ a { color: inherit; text-decoration: none; }
 }
 .intro.logo-arrived .brand-logo { opacity: 1; }
 
-@keyframes gd-logo-hold-and-fly {
+@keyframes gd-logo-centre-hold-flight {
+  /* Fade in while rising slightly from below the centre. */
   0% {
+    left: 50%;
+    top: 50%;
+    width: clamp(245px, 28vw, 410px);
     opacity: 0;
-    top: 50%;
-    transform: translateY(-50%) scale(1.08);
+    transform: translate(-50%, -30%);
   }
-  8% {
+  16% {
+    left: 50%;
+    top: 50%;
+    width: clamp(245px, 28vw, 410px);
     opacity: 1;
-    top: 50%;
-    transform: translateY(-50%) scale(1.08);
+    transform: translate(-50%, -50%);
   }
-  68% {
+  /* Hold the complete studio logo in the centre for about 2.3 seconds. */
+  66% {
+    left: 50%;
+    top: 50%;
+    width: clamp(245px, 28vw, 410px);
     opacity: 1;
-    top: 50%;
-    transform: translateY(-50%) scale(1.08);
+    transform: translate(-50%, -50%);
   }
+  /* Fly to the original top-left header logo position as the X gate opens. */
   100% {
-    opacity: 1;
+    left: clamp(24px, 5vw, 82px);
     top: 22px;
-    transform: translateY(0) scale(1);
+    width: clamp(175px, 16vw, 235px);
+    opacity: 1;
+    transform: translate(0, 0);
   }
 }
-
-/* Thin white shine traces both edges of the X-shaped gate seams. */
-.gate-edge-shine {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-  opacity: 0;
-  filter: drop-shadow(0 0 2px rgba(255,255,255,.9))
-          drop-shadow(0 0 7px rgba(255,255,255,.35));
-  animation: gd-x-edge-shine 4.8s ease .12s forwards;
-}
-@keyframes gd-x-edge-shine {
-  0%, 3% { opacity: 0; }
-  10%, 58% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
 @keyframes gd-xdoor-top {
   to { transform: translate3d(0, -110vh, 0); }
 }
@@ -271,14 +261,37 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 760px) {
   .intro-flying-logo {
-    left: 18px;
-    width: 145px;
+    width: min(68vw, 330px);
   }
-  @keyframes gd-logo-hold-and-fly {
-    0% { opacity: 0; top: 50%; transform: translateY(-50%) scale(1.08); }
-    8% { opacity: 1; top: 50%; transform: translateY(-50%) scale(1.08); }
-    68% { opacity: 1; top: 50%; transform: translateY(-50%) scale(1.08); }
-    100% { opacity: 1; top: 18px; transform: translateY(0) scale(1); }
+  @keyframes gd-logo-centre-hold-flight {
+    0% {
+      left: 50%;
+      top: 50%;
+      width: min(68vw, 330px);
+      opacity: 0;
+      transform: translate(-50%, -30%);
+    }
+    16% {
+      left: 50%;
+      top: 50%;
+      width: min(68vw, 330px);
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+    66% {
+      left: 50%;
+      top: 50%;
+      width: min(68vw, 330px);
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+    100% {
+      left: 18px;
+      top: 18px;
+      width: 145px;
+      opacity: 1;
+      transform: translate(0, 0);
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {
