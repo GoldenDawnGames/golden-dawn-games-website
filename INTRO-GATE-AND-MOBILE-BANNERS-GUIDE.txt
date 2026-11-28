@@ -1,0 +1,28 @@
+GOLDEN DAWN GAMES — INTRO GATE ANIMATION & MOBILE BANNER UPDATE
+
+WHAT CHANGED
+1. Intro opening animation:
+   - Added a full-screen four-panel reveal.
+   - The panels meet in a diagonal cross at the centre and slide outward to the four screen corners, like gates opening.
+   - The intro is revealed underneath.
+   - Respects the user's reduced-motion accessibility preference.
+   - Existing Claire's Dream background, smoke effect, footer, social links and original logo remain unchanged.
+
+2. Mobile game banner artwork:
+   - Replaced Block Rush, HitPong and Cube Frenzy banners with the latest images supplied by the user.
+   - Each image is sized to 1920 x 1080 (16:9).
+   - Pixo Rush banner is unchanged.
+   - Claire's Dream banner is unchanged.
+
+UPLOAD / REPLACE IN THE ROOT OF THE EXISTING GITHUB REPOSITORY
+
+Replace:
+- index.html
+- css/style.css
+- js/main.js
+- assets/images/game-banners/block-rush-banner.png
+- assets/images/game-banners/hitpong-banner.png
+- assets/images/game-banners/cube-frenzy-banner.png
+
+Do not replace the original Golden Dawn Games logo, Claire's Dream intro background, Pixo Rush banner, other page HTML, or the white-and-gold background assets.
+Keep the existing folder structure.

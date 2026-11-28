@@ -150,3 +150,72 @@ a { color: inherit; text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
+
+
+/* Opening reveal: four dark panels meet in a diagonal cross, then travel to the four corners. */
+.gate-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: none;
+  background: #050506;
+}
+.gate-panel {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(202, 158, 86, .13), transparent 30%),
+    linear-gradient(145deg, #11100e 0%, #050506 58%, #0b0907 100%);
+  filter: drop-shadow(0 0 10px rgba(206, 163, 92, .16));
+  will-change: transform;
+}
+.gate-panel--top {
+  clip-path: polygon(0 0, 100% 0, 50% 50%);
+  animation: gate-open-top 1.55s cubic-bezier(.76, 0, .22, 1) .12s forwards;
+}
+.gate-panel--right {
+  clip-path: polygon(100% 0, 100% 100%, 50% 50%);
+  animation: gate-open-right 1.55s cubic-bezier(.76, 0, .22, 1) .12s forwards;
+}
+.gate-panel--bottom {
+  clip-path: polygon(0 100%, 100% 100%, 50% 50%);
+  animation: gate-open-bottom 1.55s cubic-bezier(.76, 0, .22, 1) .12s forwards;
+}
+.gate-panel--left {
+  clip-path: polygon(0 0, 0 100%, 50% 50%);
+  animation: gate-open-left 1.55s cubic-bezier(.76, 0, .22, 1) .12s forwards;
+}
+.gate-flare {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(30vw, 420px);
+  height: 1px;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(90deg, transparent, rgba(238, 204, 145, .95), transparent);
+  box-shadow: 0 0 24px 5px rgba(214, 169, 95, .22);
+  animation: gate-flare-out .7s ease-out .12s forwards;
+}
+@keyframes gate-open-top {
+  to { transform: translate3d(0, -105vh, 0); opacity: .98; }
+}
+@keyframes gate-open-right {
+  to { transform: translate3d(105vw, 0, 0); opacity: .98; }
+}
+@keyframes gate-open-bottom {
+  to { transform: translate3d(0, 105vh, 0); opacity: .98; }
+}
+@keyframes gate-open-left {
+  to { transform: translate3d(-105vw, 0, 0); opacity: .98; }
+}
+@keyframes gate-flare-out {
+  0% { opacity: 0; width: 0; }
+  35% { opacity: 1; width: min(30vw, 420px); }
+  100% { opacity: 0; width: min(60vw, 820px); }
+}
+.gate-intro.is-finished { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .gate-intro { display: none; }
+}
