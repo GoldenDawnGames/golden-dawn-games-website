@@ -189,20 +189,22 @@ a { color: inherit; text-decoration: none; }
   animation: gd-xdoor-left 1.55s cubic-bezier(.78, 0, .18, 1) 1.35s forwards;
 }
 
-/* Use the supplied, untouched Golden Dawn Games logo at the upper-left. */
+
+/* The original logo begins at left-centre, then flies to its fixed header position. */
 .intro-flying-logo {
   position: absolute;
   z-index: 8;
   display: block;
   left: clamp(24px, 5vw, 82px);
-  top: 22px;
+  top: 50%;
   width: clamp(175px, 16vw, 235px);
   height: auto;
   object-fit: contain;
   opacity: 0;
-  transform: translateY(5px);
+  transform: translateY(-50%) scale(1.08);
+  transform-origin: left center;
   filter: none;
-  animation: gd-studio-logo-reveal .85s ease-out .2s forwards;
+  animation: gd-logo-fly-to-header 1.2s cubic-bezier(.22, .75, .22, 1) .12s forwards;
 }
 .intro .brand-logo {
   opacity: 0;
@@ -210,9 +212,22 @@ a { color: inherit; text-decoration: none; }
 }
 .intro.logo-arrived .brand-logo { opacity: 1; }
 
-@keyframes gd-studio-logo-reveal {
-  from { opacity: 0; transform: translateY(5px); }
-  to   { opacity: 1; transform: translateY(0); }
+@keyframes gd-logo-fly-to-header {
+  0% {
+    opacity: 0;
+    top: 50%;
+    transform: translateY(-50%) scale(1.08);
+  }
+  14% {
+    opacity: 1;
+    top: 50%;
+    transform: translateY(-50%) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    top: 22px;
+    transform: translateY(0) scale(1);
+  }
 }
 @keyframes gd-xdoor-top {
   to { transform: translate3d(0, -110vh, 0); }
@@ -231,8 +246,12 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 760px) {
   .intro-flying-logo {
     left: 18px;
-    top: 18px;
     width: 145px;
+  }
+  @keyframes gd-logo-fly-to-header {
+    0% { opacity: 0; top: 50%; transform: translateY(-50%) scale(1.08); }
+    14% { opacity: 1; top: 50%; transform: translateY(-50%) scale(1.08); }
+    100% { opacity: 1; top: 18px; transform: translateY(0) scale(1); }
   }
 }
 @media (prefers-reduced-motion: reduce) {
