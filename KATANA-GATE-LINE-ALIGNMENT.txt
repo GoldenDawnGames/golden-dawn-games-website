@@ -1,0 +1,13 @@
+GOLDEN DAWN GAMES — KATANA / GATE LINE ALIGNMENT
+
+The katana slash and the gate-opening split line now share the exact same diagonal axis:
+- One shared CSS angle variable: --gate-slash-angle (-45deg)
+- Both effects are centred at 50% / 50%.
+- The slash and its impact flash use the same full diagonal span.
+- Removed the short, separately positioned impact line that could appear offset.
+- The black gate panels remain fully opaque until they move away.
+
+Replace only:
+- css/style.css
+
+Keep index.html and all existing assets unchanged.
