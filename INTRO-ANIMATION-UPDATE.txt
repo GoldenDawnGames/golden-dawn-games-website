@@ -1,0 +1,24 @@
+GOLDEN DAWN GAMES — CENTERED LOGO + X-GATE INTRO
+
+Requested sequence:
+1. The screen begins completely black.
+2. The original Golden Dawn Games logo fades into the centre, like a restrained game-studio wordmark reveal.
+3. The logo holds briefly, then fades away as the gate begins to open.
+4. Four solid-black panels separate from the centre in an X-shaped gate opening.
+5. The homepage is revealed directly behind the moving panels.
+
+Removed completely:
+- Katana slash effect
+- Yellow/gold slash
+- Yellow/gold X-edge lines
+- Flying-logo animation
+
+The existing top-left header logo remains unchanged and visible on the homepage.
+The supplied original logo asset is reused without editing.
+
+GitHub replacement files:
+- index.html
+- css/style.css
+- js/main.js
+
+Keep all existing assets and folder structure.
