@@ -1,0 +1,15 @@
+GOLDEN DAWN GAMES — LOGO REVEAL + X-GATE INTRO
+
+Reference direction:
+- Black opening screen.
+- The original Golden Dawn Games logo appears at the upper-left, like the restrained studio mark in the reference.
+- No katana slash, no diagonal light streak, no yellow/gold opening line, and no logo flight.
+- Four fully opaque black triangular door panels meet at the screen centre.
+- The four panels slide outward from the centre in four directions, opening the X-shaped gate and revealing the live homepage behind them.
+- The logo image file is reused as-is; it is not redrawn or modified.
+
+Replace in GitHub:
+- index.html
+- css/style.css
+- js/main.js
+Keep all existing assets and other pages unchanged.

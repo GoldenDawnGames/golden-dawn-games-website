@@ -4,11 +4,18 @@ document.querySelectorAll('.social-links a[href="#"]').forEach((link) => {
 });
 
 
-// Reveal the real header logo as the X-shaped black doors finish opening.
+// Reveal the header logo after the studio-logo intro, then remove the X-door overlay.
 const gateIntro = document.querySelector('.gate-intro');
 if (gateIntro) {
+  const introLogo = gateIntro.querySelector('.intro-flying-logo');
   const openingPanel = gateIntro.querySelector('.gate-panel--top');
   const introPage = document.querySelector('.intro');
+
+  if (introLogo && introPage) {
+    introLogo.addEventListener('animationend', () => {
+      introPage.classList.add('logo-arrived');
+    }, { once: true });
+  }
 
   if (openingPanel) {
     openingPanel.addEventListener('animationend', () => {
